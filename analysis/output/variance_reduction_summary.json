@@ -1,0 +1,37 @@
+{
+  "variance_reduction": {
+    "Mens E-Mail|conversion": {
+      "cuped_history": 0.0008808033342387889,
+      "regression_lin": 0.002067948017645871
+    },
+    "Mens E-Mail|spend": {
+      "cuped_history": 0.00043394672972663084,
+      "regression_lin": 0.005602649206193466
+    },
+    "Mens E-Mail|visit": {
+      "cuped_history": 0.004441354549223231,
+      "regression_lin": 0.029754898130594953
+    },
+    "Womens E-Mail|conversion": {
+      "cuped_history": 0.0006746817715702624,
+      "regression_lin": 0.0015105855460000317
+    },
+    "Womens E-Mail|spend": {
+      "cuped_history": 0.00037806483119418033,
+      "regression_lin": -0.0010652887775595143
+    },
+    "Womens E-Mail|visit": {
+      "cuped_history": 0.004003574277580357,
+      "regression_lin": 0.028559527688130748
+    }
+  },
+  "corr_with_prior_year_spend": {
+    "visit": 0.06515335935084181,
+    "conversion": 0.02940471820119381,
+    "spend": 0.021729000144139938
+  },
+  "holdout_needed_unadjusted": 4301.7808086806235,
+  "holdout_needed_adjusted": 4292.884949584965,
+  "variance_reduction_used": 0.002067948017645871,
+  "corr_needed_to_halve_holdout": 0.7071067811865476
+}

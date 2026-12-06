@@ -8,37 +8,16 @@ import json
 
 import numpy as np
 import pandas as pd
-from scipy import stats
 
 from analysis.data import CONTROL, OUT, load
+from analysis.power_math import holdout_for_audience, mde_mean, mde_prop, z_total
 from analysis.stats import prop_lift
 
 ALPHA, POWER = 0.05, 0.80
-Z = stats.norm.ppf(1 - ALPHA / 2) + stats.norm.ppf(POWER)
+Z = z_total(ALPHA, POWER)
 HOLDOUT_SHARES = [0.025, 0.05, 0.10, 0.15, 0.20, 0.25, 0.333, 0.50]
 TARGET_FRACTION = 0.5  # design to detect half the lift we just observed (next send may be weaker)
 SEED = 7
-
-
-def mde_prop(p_c: float, n_c: int, n_t: int) -> float:
-    """Smallest absolute lift detectable at ALPHA/POWER (unpooled variance, fixed-point solve)."""
-    d = Z * np.sqrt(2 * p_c * (1 - p_c) / min(n_c, n_t))
-    for _ in range(50):
-        p_t = min(p_c + d, 1 - 1e-9)
-        d = Z * np.sqrt(p_c * (1 - p_c) / n_c + p_t * (1 - p_t) / n_t)
-    return float(d)
-
-
-def mde_mean(sd_c: float, sd_t: float, n_c: int, n_t: int) -> float:
-    return float(Z * np.sqrt(sd_c**2 / n_c + sd_t**2 / n_t))
-
-
-def n_holdout_needed(p_c: float, lift: float, n_t: int) -> float:
-    """Holdout size needed to detect `lift` given a treated group of size n_t. inf if impossible."""
-    p_t = p_c + lift
-    var_t = p_t * (1 - p_t) / n_t
-    room = (lift / Z) ** 2 - var_t
-    return float(p_c * (1 - p_c) / room) if room > 0 else float("inf")
 
 
 def simulated_power(ctrl: np.ndarray, trt: np.ndarray, n_c: int, n_t: int, reps: int = 2000) -> float:
@@ -96,6 +75,8 @@ def main(audience: int = 64000) -> None:
         "control_conversion_rate": p_conv, "control_visit_rate": p_visit,
         "observed_mens_conversion_lift": obs_conv, "observed_mens_visit_lift": obs_visit,
         "observed_mens_spend_lift": obs_spend,
+        "control_spend_per_customer": float(c["spend"].mean()),
+        "spend_sd_control": float(sd_c), "spend_sd_mens": float(sd_t),
         "target_mde_conversion_abs": target,
         "recommended_holdout_share": float(rec["holdout_share"]),
         "recommended_n_holdout": n_h, "recommended_n_emailed": n_t,
@@ -107,12 +88,11 @@ def main(audience: int = 64000) -> None:
         "simulated_power_half_observed_lift": sim_half,
     }
     # holdout needed for the half-size lift at larger list sizes (rest of the list emailed)
-    summary["holdout_needed_by_audience"] = {}
-    for a in [64000, 250000, 1000000]:
-        n_h = n_holdout_needed(p_conv, target, a)
-        for _ in range(20):  # emailed group = audience minus holdout
-            n_h = n_holdout_needed(p_conv, target, a - min(n_h, a - 1))
-        summary["holdout_needed_by_audience"][str(a)] = {"n_holdout": n_h, "share": n_h / a}
+    summary["holdout_needed_by_audience"] = {
+        str(a): {"n_holdout": holdout_for_audience(p_conv, target, a),
+                 "share": holdout_for_audience(p_conv, target, a) / a}
+        for a in [64000, 250000, 1000000]
+    }
     (OUT / "power_summary.json").write_text(json.dumps(summary, indent=2))
     print(grid.round(5).to_string(index=False))
     print(json.dumps(summary, indent=2))

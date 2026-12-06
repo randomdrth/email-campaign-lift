@@ -62,3 +62,23 @@ def test_dbt_mart_matches_python_lift(df, synthetic_warehouse):
             py = ov[(ov.arm == arm) & (ov.metric == m)].abs_lift.iloc[0]
             sql = mart[mart.arm == arm][f"{m}_lift"].iloc[0]
             assert np.isclose(py, sql)
+
+
+def test_cuped_recovers_known_variance_reduction():
+    from analysis.variance_reduction import cuped, unadjusted
+    rng = np.random.default_rng(0)
+    n = 40000
+    x = rng.normal(size=n)
+    t = rng.integers(0, 2, n)
+    y = 0.7 * x + rng.normal(scale=np.sqrt(1 - 0.49), size=n) + 0.05 * t
+    _, se_u = unadjusted(y, t)
+    est, se_c, _ = cuped(y, t, x)
+    assert abs((1 - (se_c / se_u) ** 2) - 0.49) < 0.02  # CUPED variance reduction = corr^2
+    assert abs(est - 0.05) < 4 * se_c                    # and stays unbiased
+
+
+def test_lin_regression_unbiased_on_synthetic(df):
+    from analysis.variance_reduction import run
+    res = run(df)
+    r = res[(res.arm == "Mens E-Mail") & (res.metric == "visit") & (res.method == "regression_lin")].iloc[0]
+    assert r.ci_lo < 0.08 < r.ci_hi

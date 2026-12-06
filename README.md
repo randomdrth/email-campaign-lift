@@ -73,6 +73,21 @@ Cell-level targeting does not beat a blanket Mens send. It picks up noise: with 
 - **Cost:** about $4.9K of revenue not earned from held-out customers over the 2-week window, at the observed lift.
 - **At scale:** the holdout needed is about 4,000 customers regardless of list size. On a 1M-customer list that is 0.4%.
 
+### Does pre-period adjustment shrink the holdout? Not with this data.
+
+I tested two variance-reduction estimators: CUPED on prior-year spend, and a regression adjustment (Lin 2013, all pre-period covariates, robust SEs).
+
+| Mens email | Variance reduction, CUPED | Variance reduction, regression |
+|---|---|---|
+| Visits | 0.4% | 3.0% |
+| Conversion | 0.1% | 0.2% |
+| Spend | 0.04% | 0.6% |
+
+- **Why so small:** CUPED cuts variance by the squared correlation between the covariate and the outcome. Prior-year spend correlates only 0.02 to 0.07 with 2-week outcomes, so there is little to remove.
+- **Effect on the holdout:** for the conversion test, the holdout needed goes from about 4,300 to 4,290 customers. The 10% recommendation stands.
+- **Robustness:** adjusted lift estimates match the unadjusted ones to within 1%, so the readout above does not depend on the estimator.
+- **What would help:** a pre-period version of the same metric, such as site visits or orders in the 4 weeks before the send. Halving the holdout needs a covariate with correlation of about 0.71 with the outcome. This dataset does not record that history.
+
 ## What I did not do, and why
 
 - **Uplift model and Qini curve (planned as Tier 3).** Skipped on purpose. The interaction tests found one real heterogeneity dimension, and the simple cell policy already failed to beat blanket send out of sample. A customer-level uplift model would mostly fit noise here.
@@ -91,6 +106,7 @@ Cell-level targeting does not beat a blanket Mens send. It picks up noise: with 
 | Segments | 5 dimensions, 17 levels, 2 emails: 34 tests per metric. Benjamini-Hochberg FDR within each metric (Holm also reported) |
 | Heterogeneity | OLS `outcome ~ treated * segment`, HC1 robust SEs, Wald test on interaction terms, BH across all 30 tests |
 | Policy | Per-cell argmax of estimated lift, 50/50 split stratified by arm, 200 repeats; value scored on the held-out half (valid because assignment is randomized with equal probability) |
+| Variance reduction | CUPED (theta pooled across arms, X = prior-year spend) and Lin regression adjustment with centered covariates and treatment interactions, HC1 SEs; reduction = 1 - (SE_adj / SE_unadj)^2 |
 | Power | Analytic MDE for two proportions (unpooled variance) across holdout shares; simulation check by resampling observed customers |
 
 ## Pipeline
@@ -100,7 +116,9 @@ data/hillstrom.csv (raw, gitignored)
   -> dbt: stg_hillstrom -> fct_campaign_outcomes -> mart_lift_by_segment   (25 data tests)
   -> analysis/tier1.py        validation, balance, lift, naive vs incremental, segments, policy
   -> analysis/tier2_power.py  holdout sizing
+  -> analysis/variance_reduction.py  CUPED and regression adjustment
   -> analysis/charts.py       charts/
+  -> app/                     Streamlit dashboard over the same output tables
 ```
 
 Segment definitions live only in dbt. Python reads the fact table, so the mart and the analysis cannot drift apart (a test checks they agree).
@@ -114,7 +132,8 @@ uv sync
 # download the raw file (plain http; the site's https certificate is invalid)
 curl -o data/hillstrom.csv http://www.minethatdata.com/Kevin_Hillstrom_MineThatData_E-MailAnalytics_DataMiningChallenge_2008.03.20.csv
 make all     # dbt build + analysis + charts
-make test    # pytest: runs dbt on synthetic data with a known effect, checks the SRM test fails on bad data
+make test    # pytest: pipeline tests on synthetic data + Streamlit app tests
+make app     # interactive dashboard at localhost:8501
 ```
 
 All analysis tables are in `analysis/output/`. Random seeds are fixed.
@@ -126,6 +145,7 @@ models/        dbt staging and marts (+ schema tests)
 tests_dbt/     dbt singular and generic tests
 analysis/      Python analysis; output/ holds result tables
 charts/        README charts
+app/           Streamlit dashboard (reads analysis/output only; own requirements.txt for deployment)
 tests/         pytest, synthetic data generator
 ```
 
