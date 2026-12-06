@@ -17,7 +17,8 @@ VR = data.variance_reduction()
 p_conv, p_visit = P["control_conversion_rate"], P["control_visit_rate"]
 obs_conv, obs_spend = P["observed_mens_conversion_lift"], P["observed_mens_spend_lift"]
 
-st.title("Holdout planner")
+st.caption("Question 4 of 4")
+st.title("How should the next campaign be measured?")
 st.markdown(
     "Size a no-email holdout for the next send. Baselines come from this test's control group "
     f"({p_conv:.2%} conversion, {p_visit:.1%} visits). Defaults reproduce the README: a 10% holdout of "

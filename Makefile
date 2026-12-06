@@ -24,5 +24,6 @@ charts:
 test:
 	$(UV) pytest -q
 
+# Same lean dependencies as the deployed app (app/requirements.txt); no dbt needed to preview.
 app:
-	$(UV) --group app streamlit run app/streamlit_app.py
+	uv run --no-project --python 3.11 --with-requirements app/requirements.txt streamlit run app/streamlit_app.py

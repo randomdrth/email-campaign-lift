@@ -52,8 +52,8 @@ I compared four policies. Each targeted policy picks Mens, Womens, or no email f
 | Policy (out of sample) | Incremental $ per 1,000 sends | Beats blanket Mens |
 |---|---|---|
 | Blanket Mens email | $746 | - |
-| Targeted, chosen on spend | $740 | 57% of splits |
-| Targeted, chosen on visits | $716 | 29% of splits |
+| Targeted, chosen on spend | $740 | 56% of splits |
+| Targeted, chosen on visits | $716 | 28% of splits |
 | Blanket Womens email | $403 | 2.5% of splits |
 
 Cell-level targeting does not beat a blanket Mens send. It picks up noise: with orders at about 1% of customers, cell-level spend estimates are too unstable to act on.
@@ -69,7 +69,7 @@ Cell-level targeting does not beat a blanket Mens send. It picks up noise: with 
 ![Holdout power](charts/5_power_mde.png)
 
 - **Design:** Mens email to everyone, with a persistent 10% no-email holdout (6,400 of 64,000).
-- **Sensitivity:** at 80% power and alpha 0.05, this detects a conversion lift of 0.29pp, about half the lift observed here. A future send may be weaker than this one, so the test is sized for half. Resampling real customers at this split gives 84% power for the half-size lift.
+- **Sensitivity:** at 80% power and alpha 0.05, this detects a conversion lift of 0.29pp, under half the lift observed here. A future send may be weaker than this one, so the test is sized for half. Resampling real customers at this split gives 84% power for the half-size lift.
 - **Cost:** about $4.9K of revenue not earned from held-out customers over the 2-week window, at the observed lift.
 - **At scale:** the holdout needed is about 4,000 customers regardless of list size. On a 1M-customer list that is 0.4%.
 

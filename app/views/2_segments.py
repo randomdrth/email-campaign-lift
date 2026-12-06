@@ -11,7 +11,8 @@ import streamlit as st  # noqa: E402
 
 from app.lib import charts, data  # noqa: E402
 
-st.title("Lift by segment")
+st.caption("Question 2 of 4")
+st.title("Does the email work differently for different customers?")
 st.markdown("Two different questions: **does the email work in this segment?** (each dot vs zero) and "
             "**does it work differently across segments?** (the interaction test on the right). "
             "Only the second one justifies targeting.")
@@ -57,3 +58,5 @@ with st.expander("Numbers behind the chart"):
         "BH q": tbl["q_value_bh"].map(lambda v: data.pval(v).lstrip("= ")),
     })
     st.dataframe(tbl, hide_index=True)
+
+st.markdown("Next: **Targeting** asks whether these differences are big enough to act on.")

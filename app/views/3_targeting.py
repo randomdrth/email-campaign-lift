@@ -11,7 +11,8 @@ import streamlit as st  # noqa: E402
 
 from app.lib import charts, data  # noqa: E402
 
-st.title("Does targeting beat a blanket send?")
+st.caption("Question 3 of 4")
+st.title("Should we target, and who should get which email?")
 st.markdown(
     "Each targeted policy picks Mens, Womens, or no email for 12 cells (purchase category x recency). "
     "To avoid grading a policy on the data that built it, each one was **learned on a random half of "
@@ -62,3 +63,5 @@ with st.expander("Cell-level estimates (full data, in-sample)"):
         "Pick (by visits)": cells["policy_by_visits"].map(lambda a: a.replace(" E-Mail", "")),
         "Pick (by spend)": cells["policy_by_spend"].map(lambda a: a.replace(" E-Mail", "")),
     }), hide_index=True)
+
+st.markdown("Next: **Holdout planner** sizes the test that keeps this answer honest on the next send.")

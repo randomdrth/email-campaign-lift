@@ -94,6 +94,28 @@ def headline() -> dict:
     }
 
 
+def story() -> dict:
+    """Numbers quoted in the narrative text, all read from pipeline outputs."""
+    nv = naive().set_index(["arm", "metric"])
+    seg = segments()
+    pc = seg[(seg["dimension"] == "purchase_category") & (seg["metric"] == "visit")].set_index(["level", "arm"])
+    sp = policy_splits()
+    col = "inc_spend_per_1k_sends"
+    base = sp[sp["policy"] == "Blanket Mens"].set_index("split")[col]
+    tgt = sp[sp["policy"] == "Targeted (by spend)"].set_index("split")[col]
+    p = power()
+    vr = variance_reduction()["variance_reduction"]
+    return {
+        "share_incremental_spend": float(nv.loc[("Any E-Mail", "spend"), "share_incremental"]),
+        "womens_to_mens_only_visit": float(pc.loc[("Mens only", "Womens E-Mail"), "abs_lift"]),
+        "mens_to_mens_only_visit": float(pc.loc[("Mens only", "Mens E-Mail"), "abs_lift"]),
+        "targeted_win_rate": float((tgt > base).mean()),
+        "holdout_share": float(p["recommended_holdout_share"]),
+        "holdout_mde": float(p["recommended_mde_conversion_abs"]),
+        "max_variance_reduction": float(max(v for d in vr.values() for v in d.values())),
+    }
+
+
 # ---- formatting ----
 def usd(x: float, decimals: int = 0) -> str:
     return f"${x:,.{decimals}f}"
