@@ -81,3 +81,18 @@ def test_planner_extremes():
     at.number_input(key="pl_audience").set_value(10_000_000).run()
     at.slider(key="pl_share").set_value(50.0).run()
     assert not at.exception
+
+
+def test_money_format_puts_sign_first():
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from app.lib import data
+    assert data.usd(-6.2) == "-$6" and data.usd(1234.5, 2) == "$1,234.50" and data.usd_k(-1500) == "-$1.5K"
+
+
+def test_every_question_page_opens_with_an_answer():
+    for page in ["2_segments.py", "3_targeting.py", "4_holdout_planner.py"]:
+        at = run(PAGES / page)
+        assert at.info and at.info[0].value.startswith("**Answer.**"), page
+    at = run(PAGES / "1_overview.py")
+    assert at.info[0].value.startswith("**Short version.**")

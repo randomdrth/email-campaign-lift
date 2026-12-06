@@ -10,6 +10,7 @@ import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 
 from app.lib import charts, data  # noqa: E402
+from app.lib.ui import answer  # noqa: E402
 
 h = data.headline()
 s = data.story()
@@ -17,6 +18,9 @@ s = data.story()
 st.title("Did the email work, or did it just get the credit?")
 st.markdown(f"A measurement project on a randomized email test: {h['n_customers']:,} customers, three groups, "
             "two weeks of outcomes.")
+st.info(f"**Short version.** The email caused {data.usd_k(h['incremental_revenue'])} of revenue, not the "
+        f"{data.usd_k(h['naive_revenue'])} naive reporting credits it with. Sending everyone the Mens email works "
+        f"as well as targeting by segment, and a {s['holdout_share']:.0%} holdout is enough to keep measuring it.")
 
 st.header("Why I built this")
 st.markdown(

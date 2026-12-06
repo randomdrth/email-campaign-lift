@@ -10,9 +10,13 @@ import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 
 from app.lib import charts, data  # noqa: E402
+from app.lib.ui import answer  # noqa: E402
 
 st.caption("Question 3 of 4")
 st.title("Should we target, and who should get which email?")
+answer(f"No. A policy that picks the email by segment beat sending everyone the Mens email in "
+       f"{data.story()['targeted_win_rate']:.0%} of out-of-sample splits, a coin flip. Send the Mens email to "
+       "everyone, and never send the Womens email to mens-only buyers.")
 st.markdown(
     "Each targeted policy picks Mens, Womens, or no email for 12 cells (purchase category x recency). "
     "To avoid grading a policy on the data that built it, each one was **learned on a random half of "
@@ -42,11 +46,12 @@ c1.metric("Average difference", data.usd(diff.mean()), border=True, help=f"Per 1
 c2.plotly_chart(charts.split_histogram(diff, f"{pol} minus blanket Mens, $ per 1,000 {basis}"),
                 config={"displayModeBar": False})
 
-st.info(
-    "**Recommendation.** Send the Mens email to everyone. Never send the Womens email to mens-only buyers. "
-    "For womens-only buyers either email works, so creative can rotate there. Do not suppress any segment: "
-    "the Mens email lifts visits significantly in every segment tested. Cell-level targeting picks up noise, "
-    "because orders are about 1% of customers and cell-level spend estimates are too unstable to act on."
+st.subheader("Why targeting fails here")
+st.markdown(
+    "Orders come from about 1% of customers, so spend estimates for a single segment cell are noisy. A policy "
+    "built on those estimates mostly chases noise. Two simple rules hold up instead:\n\n"
+    "- **No segment should be suppressed.** The Mens email lifts visits significantly in every segment tested.\n"
+    "- **Womens-only buyers respond the same to either email**, so creative can rotate there without losing lift."
 )
 
 with st.expander("Cell-level estimates (full data, in-sample)"):

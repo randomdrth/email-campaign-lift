@@ -11,6 +11,7 @@ import streamlit as st  # noqa: E402
 
 from analysis.power_math import holdout_for_audience, mde_mean, mde_prop  # noqa: E402
 from app.lib import charts, data  # noqa: E402
+from app.lib.ui import answer  # noqa: E402
 
 P = data.power()
 VR = data.variance_reduction()
@@ -19,10 +20,13 @@ obs_conv, obs_spend = P["observed_mens_conversion_lift"], P["observed_mens_spend
 
 st.caption("Question 4 of 4")
 st.title("How should the next campaign be measured?")
+answer(f"Keep a {P['recommended_holdout_share']:.0%} no-email holdout. On a {P['audience']:,}-customer send it "
+       f"detects a {P['recommended_mde_conversion_abs'] * 100:.2f}pp conversion lift, under half of what this test "
+       f"saw, and gives up about {data.usd_k(P['recommended_forgone_revenue_usd'])} in revenue over two weeks.")
 st.markdown(
-    "Size a no-email holdout for the next send. Baselines come from this test's control group "
-    f"({p_conv:.2%} conversion, {p_visit:.1%} visits). Defaults reproduce the README: a 10% holdout of "
-    "64,000 customers, sized to detect half the observed conversion lift."
+    "Use the planner to size a holdout for your own send. Baselines come from this test's no-email group "
+    f"({p_conv:.2%} conversion, {p_visit:.1%} visits). The defaults are my recommendation: a 10% holdout of "
+    "64,000 customers, sized to detect half the conversion lift this test observed."
 )
 
 with st.container(border=True):
@@ -31,6 +35,7 @@ with st.container(border=True):
                                value=P["audience"], step=1_000, key="pl_audience", format="%d")
     share = c1.slider("Holdout share (%)", 1.0, 50.0, P["recommended_holdout_share"] * 100, 0.5,
                       key="pl_share") / 100
+    c1.caption(f"Send size: {int(audience):,} customers")
     target_frac = c2.slider("Target: detect this share of the observed lift (%)", 20, 100, 50, 5,
                             key="pl_target") / 100
     power = c2.select_slider("Power", [0.70, 0.80, 0.90, 0.95], value=0.80, key="pl_power")
@@ -53,7 +58,8 @@ st.subheader(f"{n_h:,} held out, {n_t:,} emailed")
 m1, m2, m3, m4 = st.columns(4)
 m1.metric("Detectable conversion lift", f"{mde_c * 100:.2f}pp", border=True,
           help=f"{mde_c / p_conv:.0%} relative to baseline. Target is {target * 100:.2f}pp.")
-m2.metric("Detectable visit lift", f"{mde_v * 100:.2f}pp", border=True)
+m2.metric("Detectable visit lift", f"{mde_v * 100:.2f}pp", border=True,
+          help=f"{mde_v / p_visit:.0%} relative to the {p_visit:.1%} baseline visit rate.")
 m3.metric("Detectable spend lift", data.usd(mde_s, 2), border=True, help="Per customer, 2-week window.")
 m4.metric("Revenue given up", data.usd(n_h * obs_spend), border=True,
           help="Held-out customers times the observed Mens email lift per customer, over the 2-week window.")

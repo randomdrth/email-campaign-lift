@@ -118,11 +118,11 @@ def story() -> dict:
 
 # ---- formatting ----
 def usd(x: float, decimals: int = 0) -> str:
-    return f"${x:,.{decimals}f}"
+    return f"{'-' if x < 0 else ''}${abs(x):,.{decimals}f}"
 
 
 def usd_k(x: float) -> str:
-    return f"${x / 1000:,.1f}K"
+    return f"{'-' if x < 0 else ''}${abs(x) / 1000:,.1f}K"
 
 
 def pp(x: float, decimals: int = 1) -> str:

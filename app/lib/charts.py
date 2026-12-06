@@ -95,7 +95,7 @@ def split_histogram(diff: np.ndarray, label: str) -> go.Figure:
     fig.add_vline(x=0, line_color=TEXT, line_width=1.5)
     fig.add_annotation(x=0, y=1.0, yref="paper", yanchor="bottom", text="no difference", showarrow=False,
                        font=dict(color=TEXT2, size=12))
-    fig.update_xaxes(title=label, tickprefix="$")
+    fig.update_xaxes(title=label, tickformat="$,.0f")
     fig.update_yaxes(title="Splits")
     return _layout(fig, 280, showlegend=False)
 

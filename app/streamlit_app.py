@@ -10,6 +10,10 @@ import streamlit as st  # noqa: E402
 
 st.set_page_config(page_title="Email campaign lift", layout="wide")
 
+from app.lib.ui import apply_style  # noqa: E402
+
+apply_style()
+
 PAGES = Path(__file__).parent / "views"  # not "pages": that folder name triggers legacy auto-navigation
 nav = st.navigation([
     st.Page(PAGES / "1_overview.py", title="Overview", default=True),

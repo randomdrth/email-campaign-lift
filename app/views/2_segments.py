@@ -10,9 +10,14 @@ import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 
 from app.lib import charts, data  # noqa: E402
+from app.lib.ui import answer  # noqa: E402
 
 st.caption("Question 2 of 4")
 st.title("Does the email work differently for different customers?")
+_s = data.story()
+answer("Mostly no. Both emails lift visits in every segment, but only prior purchase category changes how much. "
+       f"For customers who only buy mens items, the Womens email adds {data.pp(_s['womens_to_mens_only_visit'])} in "
+       f"visits, against {data.pp(_s['mens_to_mens_only_visit'])} from the Mens email.")
 st.markdown("Two different questions: **does the email work in this segment?** (each dot vs zero) and "
             "**does it work differently across segments?** (the interaction test on the right). "
             "Only the second one justifies targeting.")
