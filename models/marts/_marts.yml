@@ -1,0 +1,24 @@
+version: 2
+models:
+  - name: fct_campaign_outcomes
+    description: Customer-grain campaign outcomes with assignment and segment buckets.
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+      - name: purchase_category
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["Mens only", "Womens only", "Both", "Neither"]}
+      - name: history_tier
+        data_tests: [not_null]
+      - name: recency_bucket
+        data_tests: [not_null]
+  - name: mart_lift_by_segment
+    description: Email vs no-email lift by segment level, with normal-approximation 95% CIs.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [dimension, level, arm]
+    columns:
+      - name: n_control
+        data_tests: [not_null]

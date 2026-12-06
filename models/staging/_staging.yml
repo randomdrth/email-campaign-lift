@@ -1,0 +1,48 @@
+version: 2
+models:
+  - name: stg_hillstrom
+    description: Raw MineThatData email test file, typed. One row per customer.
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+      - name: arm
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Mens E-Mail", "Womens E-Mail", "No E-Mail"]
+      - name: recency
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+                quote: false
+      - name: history
+        data_tests: [not_null]
+      - name: mens
+        data_tests:
+          - accepted_values:
+              arguments: {values: [0, 1], quote: false}
+      - name: womens
+        data_tests:
+          - accepted_values:
+              arguments: {values: [0, 1], quote: false}
+      - name: newbie
+        data_tests:
+          - accepted_values:
+              arguments: {values: [0, 1], quote: false}
+      - name: channel
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["Phone", "Web", "Multichannel"]}
+      - name: visit
+        data_tests:
+          - accepted_values:
+              arguments: {values: [0, 1], quote: false}
+      - name: conversion
+        data_tests:
+          - accepted_values:
+              arguments: {values: [0, 1], quote: false}
+      - name: spend
+        data_tests: [not_null]

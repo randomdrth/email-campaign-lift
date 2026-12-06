@@ -1,0 +1,16 @@
+name: email_campaign_lift
+version: "0.1.0"
+config-version: 2
+profile: email_campaign_lift
+
+model-paths: ["models"]
+test-paths: ["tests_dbt"]
+target-path: "target"
+clean-targets: ["target"]
+
+models:
+  email_campaign_lift:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
