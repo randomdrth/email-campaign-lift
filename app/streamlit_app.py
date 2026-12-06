@@ -8,7 +8,8 @@ if str(ROOT) not in sys.path:
 
 import streamlit as st  # noqa: E402
 
-st.set_page_config(page_title="Email campaign lift", layout="wide")
+st.set_page_config(page_title="Email campaign lift", page_icon=str(Path(__file__).parent / "assets" / "favicon.png"),
+                   layout="wide")
 
 from app.lib.ui import apply_style  # noqa: E402
 
