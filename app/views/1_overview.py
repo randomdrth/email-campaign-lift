@@ -18,13 +18,10 @@ s = data.story()
 st.title("Did the email work, or did it just get the credit?")
 st.markdown(f"A measurement project on a randomized email test: {h['n_customers']:,} customers, three groups, "
             "two weeks of outcomes.")
-st.info(f"**Short version.** The email caused {data.usd_k(h['incremental_revenue'])} of revenue, not the "
-        f"{data.usd_k(h['naive_revenue'])} naive reporting credits it with. Sending everyone the Mens email works "
-        f"as well as targeting by segment, and a {s['holdout_share']:.0%} holdout is enough to keep measuring it.")
 
 st.header("Why I built this")
 st.markdown(
-    "During my internship at Hack The Box, I analyzed our marketing team's email campaigns. One question stayed "
+    "During my internship at Hack The Box, I analyzed our customer success team's outreach emails. One question stayed "
     "with me after it ended: did a campaign change what people did, or did it just reach people who would have "
     "acted anyway?\n\n"
     "So I picked it up on my own, using a public randomized test where the causal answer is knowable. I worked the "
@@ -92,8 +89,6 @@ st.markdown(
     f"{s['holdout_mde'] * 100:.2f}pp, under half of what this test observed."
 )
 
-st.info("**Recommendation:** send the Mens email to everyone, never send the Womens email to mens-only buyers, "
-        f"and keep a {s['holdout_share']:.0%} no-email holdout on every send.")
 
 st.header("What surprised me")
 st.markdown(
@@ -106,6 +101,11 @@ st.markdown(
     "two-week window. Both results changed my recommendation, and I think they are the most useful part of the "
     "project."
 )
+
+st.info(f"**Bottom line.** The email caused {data.usd_k(h['incremental_revenue'])} of revenue, not the "
+        f"{data.usd_k(h['naive_revenue'])} naive reporting credits it with. Targeting by segment does not beat a "
+        "blanket send, so: send the Mens email to everyone, never send the Womens email to mens-only buyers, and keep "
+        f"a {s['holdout_share']:.0%} no-email holdout on every send.")
 
 st.divider()
 st.caption("Question 1 of 4")

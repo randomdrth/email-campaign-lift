@@ -95,4 +95,4 @@ def test_every_question_page_opens_with_an_answer():
         at = run(PAGES / page)
         assert at.info and at.info[0].value.startswith("**Answer.**"), page
     at = run(PAGES / "1_overview.py")
-    assert at.info[0].value.startswith("**Short version.**")
+    assert any(i.value.startswith("**Bottom line.**") for i in at.info)
