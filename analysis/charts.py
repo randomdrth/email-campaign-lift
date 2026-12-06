@@ -77,8 +77,8 @@ def chart_overall_lift():
     ax.invert_yaxis()
     ax.set_xlabel("Relative lift vs no-email control (%), 95% CI")
     ax.grid(axis="y", visible=False)
-    ax.legend(loc="lower right")
-    ax.set_title("Both emails lift every outcome; Mens email roughly 2x Womens", loc="left")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2)
+    ax.set_title("Both emails lift every outcome; Mens beats Womens on all three", loc="left")
     fig.savefig(CHARTS / "2_overall_lift.png")
     plt.close(fig)
 

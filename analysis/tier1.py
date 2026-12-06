@@ -151,14 +151,14 @@ def heterogeneity_tests(df: pd.DataFrame) -> pd.DataFrame:
         sub["treated"] = (sub["arm"] == arm).astype(int)
         for dim in SEGMENT_DIMS:
             for m in METRICS:
-                full = smf.ols(f"{m} ~ treated * C({dim})", data=sub).fit(cov_type="HC1")
+                full = smf.ols(f"{m} ~ treated * C({dim})", data=sub).fit(cov_type="HC1", use_t=False)
                 names = [n for n in full.params.index if n.startswith("treated:")]
                 R = np.zeros((len(names), len(full.params)))
                 for i, n in enumerate(names):
                     R[i, list(full.params.index).index(n)] = 1
                 w = full.wald_test(R, scalar=True)
                 rows.append({"arm": arm, "dimension": dim, "metric": m,
-                             "F": float(w.statistic), "p_value": float(w.pvalue)})
+                             "wald_chi2": float(w.statistic), "df": len(names), "p_value": float(w.pvalue)})
     out = pd.DataFrame(rows)
     out["q_value_bh"] = multipletests(out["p_value"], method="fdr_bh")[1]
     return out

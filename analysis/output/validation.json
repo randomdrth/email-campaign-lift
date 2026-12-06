@@ -1,0 +1,22 @@
+{
+  "n_rows": 64000,
+  "missing_columns": [],
+  "null_cells": {},
+  "unexpected_arms": [],
+  "arm_counts": {
+    "No E-Mail": 21306,
+    "Mens E-Mail": 21307,
+    "Womens E-Mail": 21387
+  },
+  "srm_chi2": 0.20253125000000002,
+  "srm_p_value": 0.9036929575604196,
+  "srm_flag": false,
+  "spend_pos_without_conversion": 0,
+  "conversion_with_zero_spend": 0,
+  "conversion_without_visit": 0,
+  "negative_spend": 0,
+  "binary_outcomes_ok": true,
+  "mens_womens_neither": 0,
+  "duplicate_rows_excl_id": 6562,
+  "passed": true
+}

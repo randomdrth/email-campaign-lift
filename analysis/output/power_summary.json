@@ -1,0 +1,34 @@
+{
+  "audience": 64000,
+  "alpha": 0.05,
+  "power": 0.8,
+  "control_conversion_rate": 0.005726086548390125,
+  "control_visit_rate": 0.10616727682343002,
+  "observed_mens_conversion_lift": 0.006805006519615695,
+  "observed_mens_visit_lift": 0.07658956365153125,
+  "observed_mens_spend_lift": 0.7698271558945368,
+  "target_mde_conversion_abs": 0.0034025032598078474,
+  "recommended_holdout_share": 0.1,
+  "recommended_n_holdout": 6400,
+  "recommended_n_emailed": 57600,
+  "recommended_mde_conversion_abs": 0.0028532841174467457,
+  "recommended_mde_conversion_rel": 0.49829566726492097,
+  "recommended_mde_spend_per_customer": 0.4556748228336053,
+  "recommended_forgone_revenue_usd": 4926.893797725035,
+  "simulated_power_full_observed_lift": 0.999,
+  "simulated_power_half_observed_lift": 0.8385,
+  "holdout_needed_by_audience": {
+    "64000": {
+      "n_holdout": 4301.7808086806235,
+      "share": 0.06721532513563475
+    },
+    "250000": {
+      "n_holdout": 3958.5506160406817,
+      "share": 0.015834202464162728
+    },
+    "1000000": {
+      "n_holdout": 3883.7963543749656,
+      "share": 0.0038837963543749657
+    }
+  }
+}
